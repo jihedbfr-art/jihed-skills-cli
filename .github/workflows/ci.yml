@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    # ubuntu-latest (26.04) has no Python 3.9 build; keep that one leg on 24.04.
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && matrix.python == '3.9' && 'ubuntu-24.04' || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
